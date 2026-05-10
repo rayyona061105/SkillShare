@@ -1,0 +1,162 @@
+{% extends 'projects/base.html' %}
+
+{% block content %}
+<style>
+    /* Стили профиля */
+    .profile-card {
+        border-radius: 24px;
+        background: #ffffff;
+        overflow: hidden;
+    }
+
+    .avatar-container {
+        position: relative;
+        display: inline-block;
+        padding: 6px;
+        background: var(--fire-gradient);
+        border-radius: 50%;
+    }
+
+    .avatar-main {
+        width: 150px;
+        height: 150px;
+        object-fit: cover;
+        border-radius: 50%;
+        border: 4px solid white;
+    }
+
+    .role-badge-custom {
+        background: var(--fire-gradient);
+        color: white;
+        padding: 5px 15px;
+        border-radius: 50px;
+        font-weight: 600;
+        font-size: 0.85rem;
+        box-shadow: 0 4px 10px rgba(245, 87, 108, 0.2);
+    }
+
+    /* Стили проектов */
+    .user-project-title {
+        background: var(--fire-gradient);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+        color: transparent;
+        font-weight: 800;
+    }
+
+    .project-card-custom {
+        border-radius: 20px;
+        transition: all 0.3s ease;
+        border: 1px solid rgba(0,0,0,0.05) !important;
+    }
+
+    .project-card-custom:hover {
+        transform: translateY(-8px);
+        box-shadow: 0 15px 30px rgba(245, 87, 108, 0.1) !important;
+    }
+
+    .card-img-custom {
+        border-top-left-radius: 20px;
+        border-top-right-radius: 20px;
+        height: 180px;
+        object-fit: cover;
+    }
+
+    .btn-details-custom {
+        border: 2px solid #f5576c;
+        color: #f5576c;
+        border-radius: 12px;
+        font-weight: 600;
+        transition: 0.3s;
+    }
+
+    .btn-details-custom:hover {
+        background: #f5576c;
+        color: white;
+    }
+    
+    .contact-info {
+        background-color: var(--soft-pink);
+        border-radius: 15px;
+        padding: 15px;
+    }
+</style>
+
+<div class="container mt-5">
+    <div class="row g-4">
+        <!-- Левая колонка: Профиль -->
+        <div class="col-md-4">
+            <div class="card profile-card shadow-lg border-0 mb-4">
+                <div class="card-body text-center p-5">
+                    <div class="avatar-container mb-3 shadow">
+                        {% if person.profile_picture %}
+                            <img src="{{ person.profile_picture.url }}" class="avatar-main">
+                        {% else %}
+                            <div class="avatar-main d-flex align-items-center justify-content-center bg-light">
+                                <i class="bi bi-person-fill text-secondary" style="font-size: 4rem;"></i>
+                            </div>
+                        {% endif %}
+                    </div>
+                    
+                    <h3 class="fw-bold mb-2">{{ person.username }}</h3>
+                    <div class="mb-3">
+                        <span class="role-badge-custom">
+                            {{ person.get_role_display|default:"Студент" }}
+                        </span>
+                    </div>
+                    
+                    <p class="text-muted mb-4">
+                        {{ person.bio|default:"Этот пользователь предпочитает хранить молчание о своей биографии." }}
+                    </p>
+                    
+                    <div class="contact-info text-start">
+                        <p class="small text-secondary mb-0">Контактная почта:</p>
+                        <p class="mb-0 fw-bold" style="color: #f5576c;">{{ person.email }}</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Правая колонка: Проекты -->
+        <div class="col-md-8">
+            <div class="d-flex align-items-center mb-4">
+                <h3 class="user-project-title mb-0">Проекты пользователя</h3>
+            </div>
+            
+            {% if projects %}
+                <div class="row row-cols-1 row-cols-md-2 g-4">
+                    {% for project in projects %}
+                    <div class="col">
+                        <div class="card h-100 shadow-sm border-0 project-card-custom">
+                            {% if project.preview_image %}
+                                <img src="{{ project.preview_image.url }}" class="card-img-custom">
+                            {% else %}
+                                <div class="card-img-custom bg-light d-flex align-items-center justify-content-center">
+                                    <i class="bi bi-image text-muted" style="font-size: 3rem;"></i>
+                                </div>
+                            {% endif %}
+                            
+                            <div class="card-body p-4">
+                                <h5 class="card-title fw-bold">{{ project.title }}</h5>
+                                <p class="card-text text-muted small">
+                                    {{ project.description|truncatewords:15 }}
+                                </p>
+                                <a href="{% url 'project_detail' project.pk %}" class="btn btn-sm btn-details-custom w-100 mt-2">
+                                    Отрыть проект
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+            {% else %}
+                <div class="card border-0 shadow-sm rounded-4 text-center p-5 bg-white">
+                    <i class="bi bi-folder2 text-muted mb-3" style="font-size: 3rem;"></i>
+                    <p class="text-muted fs-5">У этого студента пока нет опубликованных проектов.</p>
+                </div>
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endblock %}

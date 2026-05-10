@@ -1,0 +1,133 @@
+{% extends 'projects/base.html' %}
+
+{% block content %}
+<style>
+    :root {
+        --fire-gradient: linear-gradient(45deg, #f093fb 0%, #f5576c 50%, #ff0844 100%);
+    }
+
+    body {
+        background-color: #fdf2f4; /* Светлый фон для контраста */
+    }
+
+    .login-card {
+        border: none;
+        border-radius: 25px;
+        overflow: hidden;
+    }
+
+    .login-title {
+        background: var(--fire-gradient);
+        -webkit-background-clip: text;
+        color: transparent;
+        background-clip: text;
+        font-weight: 800;
+    }
+
+    .form-control {
+        border-radius: 12px;
+        padding: 12px 15px;
+        border: 1px solid #eee;
+        transition: all 0.3s ease;
+    }
+
+    .form-control:focus {
+        border-color: #f5576c;
+        box-shadow: 0 0 0 0.25rem rgba(245, 87, 108, 0.15);
+    }
+
+    .btn-login {
+        background: var(--fire-gradient);
+        border: none;
+        color: white;
+        font-weight: 700;
+        padding: 12px;
+        border-radius: 15px;
+        transition: all 0.3s ease;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+    }
+
+    .btn-login:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 8px 20px rgba(255, 8, 68, 0.3);
+        filter: brightness(1.1);
+        color: white;
+    }
+
+    .signup-link {
+        color: #f5576c;
+        text-decoration: none;
+        font-weight: 600;
+    }
+
+    .signup-link:hover {
+        color: #ff0844;
+    }
+
+    .error-alert {
+        border-radius: 12px;
+        border: none;
+        background-color: #fff5f5;
+        color: #ff0844;
+        font-weight: 500;
+    }
+</style>
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-5 col-lg-4">
+            <div class="card login-card shadow-lg mt-5">
+                <div class="card-body p-4 p-lg-5">
+                    <div class="text-center mb-4">
+                        <div class="mb-3">
+                            <i class="bi bi-shield-lock-fill" style="font-size: 3rem; color: #f5576c;"></i>
+                        </div>
+                        <h3 class="login-title mb-2">Вход в SkillShare</h3>
+                        <p class="text-muted small">Рады видеть вас снова!</p>
+                    </div>
+                    
+                    <form method="post">
+                        {% csrf_token %}
+                        
+                        {% if form.errors %}
+                            <div class="alert error-alert animate__animated animate__shakeX">
+                                <i class="bi bi-exclamation-circle-fill me-2"></i>
+                                Неверный логин или пароль.
+                            </div>
+                        {% endif %}
+
+                        <div class="mb-3">
+                            <label for="id_username" class="form-label small fw-bold text-muted text-uppercase">Логин</label>
+                            <input type="text" name="username" class="form-control shadow-sm" id="id_username" placeholder="Введите ваш логин" required>
+                        </div>
+
+                        <div class="mb-4">
+                            <label for="id_password" class="form-label small fw-bold text-muted text-uppercase">Пароль</label>
+                            <input type="password" name="password" class="form-control shadow-sm" id="id_password" placeholder="••••••••" required>
+                        </div>
+
+                        <div class="d-grid mt-4">
+                            <button type="submit" class="btn btn-login shadow">
+                                Войти в систему
+                            </button>
+                        </div>
+                    </form>
+                    
+                    <div class="mt-4 text-center border-top pt-3">
+                        <p class="small text-muted mb-0">
+                            Нет аккаунта? <a href="{% url 'signup' %}" class="signup-link">Зарегистрироваться</a>
+                        </p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="text-center mt-4">
+                <a href="/" class="text-muted text-decoration-none small">
+                    <i class="bi bi-arrow-left me-1"></i> На главную
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

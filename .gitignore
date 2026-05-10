@@ -1,0 +1,48 @@
+# База данных (локальная)
+db.sqlite3
+db.sqlite3-journal
+
+# Виртуальное окружение
+venv/
+env/
+ENV/
+.env/
+bin/
+lib/
+include/
+
+# Секретные данные
+.env
+.flaskenv
+secrets.json
+
+# Python (скомпилированные файлы)
+**/__pycache__/
+*.py[cod]
+*$py.class
+
+# Медиа и статика (пользовательские загрузки)
+media/
+# static/  <-- обычно не игнорируют, если это файлы проекта, 
+# но игнорируют static_root, если он собирается командой collectstatic
+staticfiles/
+
+# IDE и редакторы
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Система
+.DS_Store
+Thumbs.db
+
+# Логи и отчеты
+*.log
+htmlcov/
+.tox/
+.coverage
+.cache
+nosetests.xml
+coverage.xml
+*.cover

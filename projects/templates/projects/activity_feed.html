@@ -1,0 +1,92 @@
+<style>
+    /* Фиксация контейнера слева */
+    .activity-sidebar-fixed {
+        position: fixed;
+        left: 70px;
+        top: 100px; /* Отступ сверху, чтобы не перекрывать навигацию */
+        width: 260px; /* Компактная ширина */
+        z-index: 1000;
+    }
+
+    /* Уменьшаем элементы внутри */
+    .compact-activity-item {
+        font-size: 0.85rem;
+        line-height: 1.2;
+    }
+
+    .activity-list-container {
+        max-height: 400px; /* Ограничиваем по высоте */
+        overflow-y: auto; /* Добавляем прокрутку, если событий много */
+        scrollbar-width: thin;
+    }
+
+    /* Скрываем скроллбар для красоты (опционально) */
+    .activity-list-container::-webkit-scrollbar {
+        width: 4px;
+    }
+    .activity-list-container::-webkit-scrollbar-thumb {
+        background-color: #f5576c;
+        border-radius: 10px;
+    }
+    /* Контейнер основного контента */
+.content-wrapper {
+    transition: margin-left 0.3s ease;
+}
+
+/* Если экран большой (от 1200px), сдвигаем контент вправо */
+@media (min-width: 1200px) {
+    .content-wrapper {
+        margin-left: 350px; /* Ширина панели 260px + запас 40px */
+    }
+}
+
+/* На мобильных устройствах отступ не нужен, так как панель скрыта */
+@media (max-width: 600px) {
+    .content-wrapper {
+        margin-left: 0;
+    }
+}
+</style>
+
+<div class="card border-0 shadow-sm rounded-4 overflow-hidden activity-sidebar-fixed d-none d-xl-block">
+    <div class="card-header bg-white border-0 pt-3 px-3">
+        <h6 class="fw-bold d-flex align-items-center mb-0">
+            <i class="bi bi-clock-history text-danger me-2"></i>
+            Обновления
+        </h6>
+    </div>
+    <div class="card-body px-3 pb-3">
+        <div class="activity-list-container">
+            {% for item in activities %}
+                <div class="compact-activity-item d-flex align-items-start mb-2 pb-2 border-bottom border-light">
+                    <div class="flex-shrink-0">
+                        <div class="rounded-circle d-flex align-items-center justify-content-center" 
+                             style="width: 28px; height: 28px; background: #fff0f2;">
+                            <i class="bi bi-person-fill text-danger" style="font-size: 0.8rem;"></i>
+                        </div>
+                    </div>
+<div class="ms-2">
+    <p class="mb-0 text-dark">
+        <span class="fw-bold">{{ item.user.username }}</span>
+        <span class="text-muted">добавил проект:</span>
+        <br> <!-- Добавил перенос строки для лучшей читаемости в узкой панели -->
+        
+        {% if item.project %}
+            <a href="{% url 'project_detail' item.project.pk %}" class="text-decoration-none fw-bold fw-bold"  style="color: #f5576c;">
+                {{ item.project.title }} <!-- Убрал truncatechars или увеличил, чтобы название было видно лучше -->
+            </a>
+        {% else %}
+            <span class="text-muted italic">неизвестный проект</span>
+        {% endif %}
+    </p>
+    <small class="text-muted" style="font-size: 0.65rem;">
+        {{ item.created|timesince }} назад
+    </small>
+</div>
+                </div>
+            {% empty %}
+                <p class="text-center text-muted small py-2">Нет обновлений</p>
+            {% endfor %}
+        </div>
+    </div>
+</div>

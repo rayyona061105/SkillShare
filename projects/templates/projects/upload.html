@@ -1,0 +1,141 @@
+{% extends 'projects/base.html' %}
+{% load widget_tweaks %}
+
+{% block content %}
+<style>
+    :root {
+        --fire-gradient: linear-gradient(45deg, #f093fb 0%, #f5576c 50%, #ff0844 100%);
+    }
+
+    .upload-card {
+        border: none;
+        border-radius: 20px;
+        background: #ffffff;
+    }
+
+    .form-title {
+        background: var(--fire-gradient);
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+        font-weight: 800;
+    }
+
+    /* Стилизация инпутов */
+    .form-control, .form-select {
+        border-radius: 12px;
+        padding: 12px 15px;
+        border: 1px solid #eee;
+        transition: all 0.3s ease;
+    }
+
+    .form-control:focus {
+        border-color: #f5576c;
+        box-shadow: 0 0 0 0.25rem rgba(245, 87, 108, 0.15);
+    }
+
+    /* Кнопка публикации */
+    .btn-publish {
+        background: var(--fire-gradient);
+        border: none;
+        color: white;
+        font-weight: 700;
+        padding: 14px;
+        border-radius: 15px;
+        transition: all 0.3s ease;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+    }
+
+    .btn-publish:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 10px 20px rgba(255, 8, 68, 0.3);
+        filter: brightness(1.1);
+        color: white;
+    }
+
+    .btn-cancel {
+        color: #888;
+        font-weight: 500;
+        text-decoration: none;
+        transition: 0.3s;
+    }
+
+    .btn-cancel:hover {
+        color: #f5576c;
+    }
+
+    .error-box {
+        background: #fff5f5;
+        border-left: 4px solid #ff0844;
+        padding: 10px;
+        border-radius: 8px;
+        margin-top: 8px;
+    }
+</style>
+
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-md-7 col-lg-6">
+            <div class="card upload-card shadow-lg">
+                <div class="card-body p-4 p-lg-5">
+                    <div class="text-center mb-5">
+                        <div class="display-4 text-danger mb-3">
+                            <i class="bi bi-rocket-takeoff"></i>
+                        </div>
+                        <h2 class="form-title">Новый проект</h2>
+                        <p class="text-muted">Поделись своими знаниями с сообществом SkillShare</p>
+                    </div>
+
+                    <form method="post" enctype="multipart/form-data" novalidate>
+                        {% csrf_token %}
+
+                        {% for field in form %}
+                            <div class="mb-4">
+                                <label class="form-label fw-bold small text-uppercase text-secondary">
+                                    {{ field.label }}
+                                </label>
+                                
+                                {# Добавляем класс и иконки в зависимости от типа поля #}
+                                {{ field|add_class:"form-control shadow-sm" }}
+                                
+                                {% if field.help_text %}
+                                    <div class="form-text text-muted" style="font-size: 0.8rem;">
+                                        <i class="bi bi-info-circle me-1"></i> {{ field.help_text }}
+                                    </div>
+                                {% endif %}
+
+                                {# Ошибки валидации #}
+                                {% if field.errors %}
+                                    {% for error in field.errors %}
+                                        <div class="error-box">
+                                            <div class="text-danger small">
+                                                <strong><i class="bi bi-exclamation-triangle-fill me-1"></i> {{ error }}</strong>
+                                            </div>
+                                        </div>
+                                    {% endfor %}
+                                {% endif %}
+                            </div>
+                        {% endfor %}
+
+                        <div class="d-grid gap-3 mt-5">
+                            <button type="submit" class="btn btn-publish shadow">
+                                <i class="bi bi-send-fill me-2"></i> Опубликовать
+                            </button>
+                            <a href="{% url 'profile' %}" class="btn btn-cancel text-center">
+                                Отменить и вернуться
+                            </a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+            
+            <div class="text-center mt-4">
+                <p class="small text-muted">
+                    Нажимая «Опубликовать», вы подтверждаете, что проект соответствует правилам платформы.
+                </p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

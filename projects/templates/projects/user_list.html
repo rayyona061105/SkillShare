@@ -1,0 +1,112 @@
+{% extends 'projects/base.html' %}
+
+{% block content %}
+<style>
+    .community-title {
+        background: var(--fire-gradient);
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+        font-weight: 800;
+        margin-bottom: 2rem;
+    }
+
+    .student-card {
+        border-radius: 20px;
+        transition: all 0.3s ease;
+        background: #fff;
+        border: 1px solid rgba(245, 87, 108, 0.05);
+    }
+
+    .student-card:hover {
+        transform: translateY(-8px);
+        box-shadow: 0 12px 25px rgba(245, 87, 108, 0.15) !important;
+    }
+
+    .avatar-wrapper {
+        position: relative;
+        display: inline-block;
+        padding: 5px;
+        background: var(--fire-gradient);
+        border-radius: 50%;
+        margin-bottom: 15px;
+    }
+
+    .avatar-img {
+        width: 90px; 
+        height: 90px; 
+        object-fit: cover; 
+        border-radius: 50%;
+        border: 3px solid white;
+    }
+
+    .role-badge {
+        background-color: var(--soft-pink);
+        color: #f5576c;
+        font-size: 0.75rem;
+        font-weight: 700;
+        padding: 4px 12px;
+        border-radius: 50px;
+        display: inline-block;
+    }
+
+    .btn-view-profile {
+        background: var(--fire-gradient);
+        border: none;
+        color: white;
+        border-radius: 10px;
+        font-weight: 600;
+        transition: 0.3s;
+    }
+
+    .btn-view-profile:hover {
+        filter: brightness(1.1);
+        box-shadow: 0 4px 12px rgba(255, 8, 68, 0.2);
+        color: white;
+    }
+</style>
+
+<div class="container mt-5">
+    <div class="text-center">
+        <h2 class="community-title text-uppercase letter-spacing-1">Студенческое сообщество</h2>
+        <p class="text-muted mb-5">Знакомьтесь с талантливыми авторами и их работами</p>
+    </div>
+
+    <div class="row g-4">
+        {% for student in users %}
+        <div class="col-6 col-md-4 col-lg-3">
+            <div class="card h-100 border-0 shadow-sm text-center p-4 student-card">
+                <!-- Ободок для аватара -->
+                <div class="avatar-wrapper mx-auto">
+                    {% if student.profile_picture %}
+                        <img src="{{ student.profile_picture.url }}" class="avatar-img shadow-sm" alt="{{ student.username }}">
+                    {% else %}
+                        <div class="avatar-img d-flex align-items-center justify-content-center bg-light shadow-sm">
+                            <i class="bi bi-person-fill text-secondary fs-1"></i>
+                        </div>
+                    {% endif %}
+                </div>
+
+                <div class="card-body p-0">
+                    <h5 class="fw-bold mb-1" style="color: #333;">{{ student.username }}</h5>
+                    <div class="mb-3">
+                        <span class="role-badge">
+                            {{ student.get_role_display|default:"Студент" }}
+                        </span>
+                    </div>
+                    <div class="d-grid mt-2">
+                        <a href="{% url 'public_profile' student.username %}" class="btn btn-sm btn-view-profile py-2">
+                            Смотреть проекты
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        {% empty %}
+        <div class="col-12 text-center py-5">
+            <p class="text-muted">Пользователи пока не зарегистрированы.</p>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}
